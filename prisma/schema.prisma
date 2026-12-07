@@ -33,3 +33,13 @@ model RefreshToken {
 
   @@map("refresh_tokens")
 }
+
+model Serie {
+  id          String   @id @db.Uuid
+  title       String
+  synopsis    String
+  releaseYear Int      @map("release_year")
+  posterKey   String   @map("poster_key")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz
+}
