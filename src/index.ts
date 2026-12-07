@@ -16,6 +16,10 @@ import {
 import { S3Client } from "@aws-sdk/client-s3";
 import { DomainError } from "./shared/domain/errors/DomainError.js";
 import { createSerieModule } from "./modules/series/serie.module.js";
+import {
+  EpisodeNotFoundError,
+  SerieNotFoundError,
+} from "./modules/series/domain/errors/SeriesErrors.js";
 
 // What comes from .env is string or undefined, that's why number conversion is used.
 const PORT = Number(process.env.PORT) || 3000;
@@ -64,6 +68,10 @@ app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
     err instanceof InvalidRefreshTokenError
   ) {
     return res.status(401).json({ error: err.message });
+  }
+
+  if (err instanceof SerieNotFoundError || err instanceof EpisodeNotFoundError) {
+    return res.status(404).json({ error: err.message });
   }
 
   // Domain error without a specific mapping yet

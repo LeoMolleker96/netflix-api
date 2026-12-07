@@ -35,4 +35,9 @@ export class PrismaSerieRepository implements SerieRepository {
       total,
     };
   }
+
+  async exists(id: string): Promise<boolean> {
+    const count = await this.prismaClient.serie.count({ where: { id } });
+    return count > 0;
+  }
 }

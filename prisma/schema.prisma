@@ -42,4 +42,26 @@ model Serie {
   posterKey   String   @map("poster_key")
   createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz
   updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz
+  episodes    Episode[]
+}
+
+enum EpisodeStatus {
+  PENDING
+  READY
+}
+
+model Episode {
+  id        String        @id @db.Uuid
+  serieId   String        @map("serie_id") @db.Uuid
+  number    Int
+  title     String
+  synopsis  String
+  videoKey  String        @map("video_key")
+  status    EpisodeStatus @default(PENDING)
+  createdAt DateTime      @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime      @updatedAt @map("updated_at") @db.Timestamptz
+  serie     Serie         @relation(fields: [serieId], references: [id])
+
+  @@unique([serieId, number])
+  @@map("episodes")
 }

@@ -8,4 +8,5 @@ export interface PaginatedSeries {
 export interface SerieRepository {
   save(serie: Serie): Promise<void>;
   get(params: { limit: number; offset: number }): Promise<PaginatedSeries>;
+  exists(id: string): Promise<boolean>;
 }
