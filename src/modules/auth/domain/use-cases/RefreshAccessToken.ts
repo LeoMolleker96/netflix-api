@@ -1,9 +1,9 @@
-import type { IdGenerator } from "../../application/ports/id/IdGenerator.js";
+import type { IdGenerator } from "../../../../shared/application/ports/id/IdGenerator.js";
 import type { TokenHasher } from "../../application/ports/jwt/TokenHasher.js";
 import type { TokenService } from "../../application/ports/jwt/TokenService.js";
 import type { RefreshTokenRepository } from "../../application/ports/repositories/RefreshTokenRepository.js";
 import { RefreshToken } from "../entities/RefreshToken.js";
-import { InvalidRefreshTokenError } from "../errors/DomainErrors.js";
+import { InvalidRefreshTokenError } from "../errors/AuthErrors.js";
 
 export interface RefreshAccessTokenInput {
   refreshToken: string;
@@ -23,7 +23,9 @@ export class RefreshAccessToken {
     private readonly ids: IdGenerator,
   ) {}
 
-  async execute(input: RefreshAccessTokenInput): Promise<RefreshAccessTokenOutput> {
+  async execute(
+    input: RefreshAccessTokenInput,
+  ): Promise<RefreshAccessTokenOutput> {
     // 1. Valid signature and not expired (jose throws if not)
     let payload: { sub?: unknown };
     try {
@@ -45,7 +47,9 @@ export class RefreshAccessToken {
     }
 
     // 4. New pair. jti (random id) makes each refresh token unique even if two are created in the same second
-    const accessToken = await this.tokens.generateToken({ sub: stored.accountId });
+    const accessToken = await this.tokens.generateToken({
+      sub: stored.accountId,
+    });
     const refreshToken = await this.tokens.generateToken(
       { sub: stored.accountId, jti: this.ids.createId() },
       "30d",

@@ -2,7 +2,6 @@ import type { Router } from "express";
 import type { PrismaClient } from "../../generated/prisma/client.js";
 import { RegisterAccount } from "./domain/use-cases/RegisterAccount.js";
 import { ArgonHasher } from "./infrastructure/out/hasher/ArgonHasher.js";
-import { UuidGenerator } from "./infrastructure/out/ids/UuidGenerator.js";
 import { JoseTokenService } from "./infrastructure/out/jwt/JoseTokenService.js";
 import { Sha256TokenHasher } from "./infrastructure/out/jwt/Sha256TokenHasher.js";
 import { PrismaAccountRepository } from "./infrastructure/out/repositories/PrismaAccountRepository.js";
@@ -10,6 +9,7 @@ import { PrimaRefreshTokenRepository } from "./infrastructure/out/repositories/P
 import { createAuthRouter } from "./infrastructure/in/routes/auth.routes.js";
 import { SignIn } from "./domain/use-cases/SignIn.js";
 import { RefreshAccessToken } from "./domain/use-cases/RefreshAccessToken.js";
+import { UuidGenerator } from "../../shared/infrastructure/ids/UuidGenerator.js";
 
 // Composition root of the auth module: the only place that knows the concrete adapters
 export function createAuthModule(

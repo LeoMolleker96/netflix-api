@@ -1,12 +1,12 @@
 import type { PasswordHasher } from "../../application/ports/hasher/PasswordHasher.js";
-import type { IdGenerator } from "../../application/ports/id/IdGenerator.js";
+import type { IdGenerator } from "../../../../shared/application/ports/id/IdGenerator.js";
 import type { AccountRepository } from "../../application/ports/repositories/AccountRepository.js";
 import type { TokenService } from "../../application/ports/jwt/TokenService.js";
 import { Account } from "../entities/Account.js";
 import type { RefreshTokenRepository } from "../../application/ports/repositories/RefreshTokenRepository.js";
 import type { TokenHasher } from "../../application/ports/jwt/TokenHasher.js";
 import { RefreshToken } from "../entities/RefreshToken.js";
-import { EmailAlreadyInUseError } from "../errors/DomainErrors.js";
+import { EmailAlreadyInUseError } from "../errors/AuthErrors.js";
 
 export interface RegisterAccountInput {
   email: string;

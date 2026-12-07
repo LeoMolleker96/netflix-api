@@ -14,7 +14,7 @@ web_modules/
 # ===== Build / salida de TypeScript =====
 dist/
 build/
-out/
+/out/
 lib/
 *.tsbuildinfo
 

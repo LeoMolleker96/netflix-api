@@ -1,11 +1,11 @@
 import type { PasswordHasher } from "../../application/ports/hasher/PasswordHasher.js";
-import type { IdGenerator } from "../../application/ports/id/IdGenerator.js";
+import type { IdGenerator } from "../../../../shared/application/ports/id/IdGenerator.js";
 import type { TokenHasher } from "../../application/ports/jwt/TokenHasher.js";
 import type { TokenService } from "../../application/ports/jwt/TokenService.js";
 import type { AccountRepository } from "../../application/ports/repositories/AccountRepository.js";
 import type { RefreshTokenRepository } from "../../application/ports/repositories/RefreshTokenRepository.js";
 import { RefreshToken } from "../entities/RefreshToken.js";
-import { InvalidCredentialsError } from "../errors/DomainErrors.js";
+import { InvalidCredentialsError } from "../errors/AuthErrors.js";
 
 export interface SignInInput {
   email: string;

@@ -9,11 +9,11 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "./generated/prisma/client.js";
 import { createAuthModule } from "./modules/auth/auth.module.js";
 import {
-  DomainError,
   EmailAlreadyInUseError,
   InvalidCredentialsError,
   InvalidRefreshTokenError,
-} from "./modules/auth/domain/errors/DomainErrors.js";
+} from "./modules/auth/domain/errors/AuthErrors.js";
+import { DomainError } from "./shared/domain/errors/DomainError.js";
 
 // What comes from .env is string or undefined, that's why number conversion is used.
 const PORT = Number(process.env.PORT) || 3000;
