@@ -19,6 +19,23 @@ services:
     ports: ["9000:9000", "9001:9001"]
     volumes: [miniodata:/data]
 
+  # Creates the buckets with public read access, then exits.
+  # Safe to run every time: existing buckets are left as they are.
+  minio-init:
+    # The "-dev" tag includes a shell, needed to run several commands
+    image: cgr.dev/chainguard/minio-client:latest-dev
+    depends_on: [minio]
+    entrypoint: >
+      /bin/sh -c "
+      until mc alias set local http://minio:9000 netflis netflis123; do
+        echo 'Esperando a MinIO...'; sleep 1;
+      done;
+      for bucket in images videos; do
+        mc mb --ignore-existing local/$$bucket;
+        mc anonymous set download local/$$bucket;
+      done
+      "
+
 volumes:
   pgdata:
   miniodata:
